@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About · Dynamic Home Nest</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="about-page">
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <a href="index.html" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:10px">
+        <span class="brand-icon">⌂</span>
+        <span class="brand-name">Dynamic Home Nest</span>
+      </a>
+    </div>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="add-listing.html" class="nav-link">Add Listing</a>
+      <a href="about.html" class="nav-link active">About</a>
+    </div>
+    <button class="nav-toggle" id="navToggle">☰</button>
+  </nav>
+
+  <main class="about-main">
+    <div class="about-hero">
+      <p class="form-eyebrow">Who we are</p>
+      <h1 class="form-title">About <span class="accent">Dynamic Home Nest</span></h1>
+      <p class="about-desc">A smart real estate platform built to connect home seekers with properties directly on an interactive map — centered around the beautiful Chalakudy region of Kerala.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="about-icon">🗺️</div>
+        <h3>Map-First Discovery</h3>
+        <p>Browse properties visually on an interactive Google Map. See exactly where each home is located before booking a visit.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-icon">🤖</div>
+        <h3>AI-Powered Descriptions</h3>
+        <p>Our AI engine automatically crafts compelling property descriptions based on the details you provide — saving sellers time.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-icon">🏡</div>
+        <h3>Buy or Rent</h3>
+        <p>Filter listings by type, price, or bedrooms. Find properties for sale or rent across the Thrissur district of Kerala.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-icon">📍</div>
+        <h3>Turn-by-Turn Navigation</h3>
+        <p>Every listing includes a Navigate button that opens Google Maps directions straight to the property's front door.</p>
+      </div>
+    </div>
+
+    <div class="tech-section">
+      <h2>Technology Stack</h2>
+      <div class="tech-pills">
+        <span class="tech-pill">HTML5</span>
+        <span class="tech-pill">CSS3</span>
+        <span class="tech-pill">JavaScript</span>
+        <span class="tech-pill">Node.js + Express</span>
+        <span class="tech-pill">Google Maps API</span>
+        <span class="tech-pill">Claude AI API</span>
+        <span class="tech-pill">LocalStorage DB</span>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand"><span class="brand-icon">⌂</span> Dynamic Home Nest</div>
+      <p class="footer-copy">© 2025 Dynamic Home Nest · Chalakudy, Kerala</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('navToggle').addEventListener('click', () => {
+      document.querySelector('.nav-links').classList.toggle('open');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dynamic Home Nest</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon">⌂</span>
+      <span class="brand-name">Dynamic Home Nest</span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="add-listing.html" class="nav-link">Add Listing</a>
+      <a href="about.html" class="nav-link">About</a>
+    </div>
+    <button class="nav-toggle" id="navToggle">☰</button>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <header class="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Kerala Real Estate</p>
+      <h1 class="hero-title">Dynamic<br/><span class="accent">Home Nest</span></h1>
+      <p class="hero-tagline">Find your next home directly on the map</p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num" id="totalListings">0</span><span class="stat-label">Listings</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">Chalakudy</span><span class="stat-label">Region</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">Live</span><span class="stat-label">Updates</span></div>
+      </div>
+      <button class="cta-btn" onclick="scrollToMap()">Explore Map ↓</button>
+    </div>
+    <div class="hero-visual">
+      <div class="floating-card" id="floatingCard1">
+        <span class="fc-icon">🏡</span>
+        <div><strong>3 BHK Villa</strong><br/><small>₹85L · Chalakudy</small></div>
+      </div>
+      <div class="floating-card" id="floatingCard2">
+        <span class="fc-icon">🏢</span>
+        <div><strong>2 BHK Apt</strong><br/><small>₹42L · Irinjalakuda</small></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== FILTERS ===== -->
+  <section class="filter-bar" id="mapSection">
+    <div class="filter-inner">
+      <div class="filter-group">
+        <label>Type</label>
+        <select id="filterType" onchange="applyFilters()">
+          <option value="all">All</option>
+          <option value="sale">For Sale</option>
+          <option value="rent">For Rent</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Bedrooms</label>
+        <select id="filterBeds" onchange="applyFilters()">
+          <option value="all">Any</option>
+          <option value="1">1 BHK</option>
+          <option value="2">2 BHK</option>
+          <option value="3">3 BHK</option>
+          <option value="4">4+ BHK</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Max Price (₹L)</label>
+        <input type="number" id="filterPrice" placeholder="Any" onchange="applyFilters()"/>
+      </div>
+      <button class="reset-btn" onclick="resetFilters()">Reset</button>
+    </div>
+  </section>
+
+  <!-- ===== MAP + PANEL LAYOUT ===== -->
+  <section class="map-section">
+    <div class="map-container" id="map"></div>
+
+    <!-- Side Panel -->
+    <div class="side-panel" id="sidePanel">
+      <div class="panel-header">
+        <h3 id="panelTitle">Select a property</h3>
+        <button class="panel-close" onclick="closePanel()">✕</button>
+      </div>
+      <div class="panel-body" id="panelBody">
+        <div class="panel-placeholder">
+          <div class="placeholder-icon">🗺️</div>
+          <p>Click a marker on the map to view property details</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LISTINGS GRID ===== -->
+  <section class="listings-section">
+    <div class="section-header">
+      <h2>Featured Listings</h2>
+      <p>Browse properties in the Chalakudy region</p>
+    </div>
+    <div class="listings-grid" id="listingsGrid">
+      <!-- Cards injected by JS -->
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-icon">⌂</span> Dynamic Home Nest
+      </div>
+      <p class="footer-tagline">Find your next home directly on the map</p>
+      <p class="footer-copy">© 2025 Dynamic Home Nest · Chalakudy, Kerala</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+  <!-- Replace YOUR_GOOGLE_MAPS_API_KEY with your actual key -->
+  <script async defer
+    src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&callback=initMap">
+  </script>
+
+</body>
+</html>
